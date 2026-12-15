@@ -49,7 +49,6 @@ export function house(g, x, y, w, h, wall, roof, lit = '#ffd97a', dark = '#31506
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const wx = x + 10 + c * ((w - 28) / Math.max(1, cols - 1 || 1));
     const wy = y + 14 + r * (h * 0.34);
-    if (cols === 1) { /* single column stays centred below */ }
     rect(g, cols === 1 ? x + w / 2 - 8 : wx, wy, 15, 18, rnd() > 0.35 ? lit : dark);
     line(g, (cols === 1 ? x + w / 2 : wx + 7.5), wy, (cols === 1 ? x + w / 2 : wx + 7.5), wy + 18, 'rgba(18,35,61,0.55)', 1.5);
   }

@@ -44,7 +44,7 @@ function drawHeader(g) {
   text(g, `${game.found.size} of ${total} found`, 0, 18, 14, '#5a4a1e', 'center', 700);
   g.restore();
   for (let i = 0; i < total; i++) {
-    g.beginPath(); g.arc(W / 2 - (total - 1) * 13 + i * 26, 84, 8, 0, Math.PI * 2);
+    g.beginPath(); g.arc(W / 2 - (total - 1) * 13 + i * 26, 82, 6.5, 0, Math.PI * 2);
     g.fillStyle = i < game.found.size ? COLORS.teal : 'rgba(255,246,227,0.25)'; g.fill();
     g.strokeStyle = 'rgba(255,246,227,0.7)'; g.lineWidth = 1.6; g.stroke();
   }
@@ -55,8 +55,8 @@ function drawHeader(g) {
     W - 28, 62, 15, '#bcd3ee', 'right', 700);
   // timer bar: drains across the whole stage, turns coral under 30 seconds
   const frac = game.timeTotal ? game.timeLeft / game.timeTotal : 1;
-  roundRect(g, 28, 88, W - 56, 9, 5, 'rgba(255,246,227,0.18)');
-  if (frac > 0) roundRect(g, 28, 88, (W - 56) * frac, 9, 5, secs <= 30 ? COLORS.coral : COLORS.teal);
+  roundRect(g, 28, 93, W - 56, 7, 4, 'rgba(255,246,227,0.18)');
+  if (frac > 0) roundRect(g, 28, 93, (W - 56) * frac, 7, 4, secs <= 30 ? COLORS.coral : COLORS.teal);
 }
 
 function drawMarkers(g, originX) {
@@ -68,12 +68,12 @@ function drawMarkers(g, originX) {
       const age = game.elapsed - game.lastFind.at;
       if (age < 0.45) scale = 1 + Math.sin((age / 0.45) * Math.PI) * 0.45;
     }
-    const r = Math.max(20, d.r * 0.74) * scale;
-    g.strokeStyle = 'rgba(18,35,61,0.85)'; g.lineWidth = 8;
+    const r = Math.max(18, Math.min(30, d.r * 0.68)) * scale;
+    g.strokeStyle = 'rgba(18,35,61,0.85)'; g.lineWidth = 5;
     g.beginPath(); g.arc(originX + d.x, PANEL.y + d.y, r, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = COLORS.gold; g.lineWidth = 5;
+    g.strokeStyle = COLORS.gold; g.lineWidth = 4;
     g.beginPath(); g.arc(originX + d.x, PANEL.y + d.y, r, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = '#ffffff'; g.lineWidth = 2.4;
+    g.strokeStyle = '#ffffff'; g.lineWidth = 1.8;
     g.beginPath(); g.arc(originX + d.x, PANEL.y + d.y, r - 5, 0, Math.PI * 2); g.stroke();
     // tick badge on the ring
     const bx = originX + d.x + r * 0.72, by = PANEL.y + d.y - r * 0.72;
@@ -103,6 +103,12 @@ function drawPanel(g, side) {
   scene().paint(g, alt);
   g.restore();
   drawMarkers(g, x);
+  if (game.mode === 'play' && game.timeLeft <= 30) {
+    // low-time pressure you can feel in the frame: pulsing coral inner border
+    const k = 0.45 + 0.35 * Math.sin(game.elapsed * 7);
+    g.strokeStyle = `rgba(255,107,94,${k})`; g.lineWidth = 7;
+    g.beginPath(); g.roundRect(x + 4, PANEL.y + 4, PANEL.w - 8, PANEL.h - 8, 12); g.stroke();
+  }
   roundRect(g, x + 14, PANEL.y + 12, 118, 30, 15, 'rgba(13,22,38,0.72)');
   text(g, side === 0 ? 'ORIGINAL' : 'TWIN', x + 73, PANEL.y + 27, 15, COLORS.paper, 'center', 800);
 }
@@ -152,13 +158,13 @@ function drawFooter(g) {
   text(g, 'Click either picture · Arrows + Enter · H hint · M lens · P pause',
     W - 28, 634, 14, '#7e96ba', 'right', 600);
   for (const b of BUTTONS) {
-    const primary = b.id === 'next';
+    const primary = b.id === 'next' && game.mode !== 'play';
     const dim = b.id === 'hint' && game.hintsLeft <= 0;
     roundRect(g, b.x, b.y, b.w, b.h, 12, primary ? COLORS.coral : dim ? '#22345a' : '#24365e');
     g.strokeStyle = primary ? '#ffb0a6' : 'rgba(188,211,238,0.5)'; g.lineWidth = 1.6;
     g.beginPath(); g.roundRect(b.x, b.y, b.w, b.h, 12); g.stroke();
     text(g, b.label(), b.x + b.w / 2, b.y + b.h / 2 + 1, primary ? 18 : 15,
-      dim ? '#7e96ba' : '#ffffff', 'center', 850);
+      dim || (b.id === 'next' && game.mode === 'play') ? '#bcd3ee' : '#ffffff', 'center', 850);
   }
   // campaign progress dots between the buttons
   SCENES.forEach((s, i) => {

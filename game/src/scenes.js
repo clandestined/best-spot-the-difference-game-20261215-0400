@@ -25,6 +25,8 @@ function paintHarborDawn(g, alt) {
   tri(g, 72, 124, 93, 100, 114, 124, '#e4572e');
   circle(g, 93, 138, 8, '#fff3b0');
   rect(g, 86, 330, 15, 34, '#5b3a2e');
+  rect(g, 0, 346, 596, 20, '#8a7a68'); rect(g, 0, 346, 596, 6, '#a89478');
+  for (let x = 24; x < 596; x += 72) rect(g, x, 362, 10, 22, '#6b5a48');
   house(g, 148, 276, 86, 88, '#f4e3bb', '#c75146', '#ffd97a', '#31506e', 2, 2, 11);
   house(g, 246, 258, 98, 106, '#f9ead2', '#2a7f8f', '#ffd97a', '#31506e', 3, 2, 12);
   house(g, 356, 280, 82, 84, '#f6d8b8', '#8a4b6e', '#ffd97a', '#31506e', 2, 2, 13);
@@ -60,9 +62,11 @@ function paintNightMarket(g, alt) {
   circle(g, 522, 66, 30, '#f7ead0'); circle(g, 510, 58, 26, '#16264a');
   rect(g, 0, 150, 130, 220, '#24365e'); rect(g, 440, 132, 156, 238, '#1f3054');
   rect(g, 150, 176, 120, 194, '#2b3f6b'); rect(g, 330, 164, 100, 206, '#263a63');
-  for (let i = 0; i < 26; i++) {
-    const x = 16 + (i * 67) % 560, y = 176 + ((i * 43) % 150);
-    rect(g, x, y, 14, 18, i % 3 ? '#ffd97a' : '#3d5a80');
+  for (const [bx, by, bw] of [[0, 150, 130], [150, 176, 120], [330, 164, 100], [440, 132, 156]]) {
+    for (let r = 0; r < 4; r++) for (let c = 0; c < Math.floor(bw / 34); c++) {
+      const i = r * 7 + c + bx;
+      rect(g, bx + 14 + c * 34, by + 22 + r * 42, 14, 18, i % 3 ? '#ffd97a' : '#3d5a80');
+    }
   }
   rect(g, 176, 202, 20, 26, alt.has(6) ? '#ff6b5e' : '#2ec4b6');   // difference: curtain colour
   line(g, 186, 202, 186, 228, 'rgba(18,35,61,0.6)', 2);
@@ -83,25 +87,25 @@ function paintNightMarket(g, alt) {
   line(g, 489, 238, 489, 262, '#3a2c22', 3);
   if (alt.has(4)) { tri(g, 489, 258, 512, 282, 489, 306, '#ffd97a'); tri(g, 489, 258, 466, 282, 489, 306, '#ffb347'); }
   else { circle(g, 489, 282, 23, '#ffd97a'); ring(g, 489, 282, 15, '#c75146', 4); }
+  rect(g, 0, 470, 596, 30, '#1c2a4a');
+  for (let x = 20; x < 596; x += 58) ellipse(g, x, 486, 22, 5, 'rgba(255,210,140,0.20)');
   jar(g, 118, 478, 1.05, alt.has(3) ? '#ff6b5e' : '#2ec4b6');       // difference: jar colour
   jar(g, 158, 482, 0.85, '#ffb347'); jar(g, 452, 480, 0.95, '#7b4b94');
   crate(g, 250, 446, 0.95); crate(g, 296, 458, 0.8, '#c08a52');
-  if (alt.has(5)) crate(g, 520, 448, 0.95, '#a87448');               // difference: extra crate
+  if (alt.has(5)) jar(g, 520, 482, 0.95, '#2a9d8f');                 // difference: extra jar
   // string of peppers beside the middle stall
   line(g, 392, 330, 392, 404, '#3a2c22', 2);
   for (let i = 0; i < 5; i++) {
     if (alt.has(7) && i === 2) continue;                              // difference: a pepper bunch is gone
     ellipse(g, 392, 344 + i * 15, 7, 11, i % 2 ? '#e4572e' : '#c0392b');
   }
-  rect(g, 0, 470, 596, 30, '#1c2a4a');
-  for (let x = 20; x < 596; x += 58) ellipse(g, x, 486, 22, 5, 'rgba(255,210,140,0.20)');
-}
+} 
 
 function paintAlpineVillage(g, alt) {
   sky(g, '#a8d8ea', '#dff3fb', '#fdf6e3');
   circle(g, 84, 70, 30, '#fff3b0'); circle(g, 84, 70, 44, 'rgba(255,240,180,0.4)');
   cloud(g, 300, 56, 0.9); cloud(g, 500, 88, 0.7);
-  if (!alt.has(7)) gull(g, 420, 64, 0.9, '#3d5a80');                 // difference: a bird is gone
+  gull(g, 420, 64, 0.9, '#3d5a80');
   mountain(g, -40, 320, 320, 230, '#7d9cba');
   mountain(g, 210, 320, 340, 260, '#8fb0cc');
   mountain(g, 420, 320, 280, 190, '#7d9cba');
@@ -135,6 +139,7 @@ function paintAlpineVillage(g, alt) {
   g.strokeStyle = '#6b4630'; g.lineWidth = 5; g.beginPath();
   g.moveTo(88, 472); g.lineTo(192, 472); g.quadraticCurveTo(208, 472, 206, 456); g.stroke();
   crate(g, 228, 420, 0.8); barrel(g, 428, 478, 0.85);
+  if (alt.has(7)) pine(g, 92, 438, 0.62, '#256f4e', '#ffffff');      // difference: an extra pine sprouted
 }
 
 function palm(g, x, y, s, fronds = 7, skipFrond = -1) {
@@ -166,7 +171,8 @@ function paintDesertOasis(g, alt) {
   tri(g, 150, 396, 228, 292, 306, 396, '#c98a5e');
   tri(g, 196, 396, 228, 330, 262, 396, alt.has(5) ? '#2a9d8f' : '#8a4b6e'); // difference: tent flap colour
   line(g, 150, 396, 228, 292, '#8a5a34', 4); line(g, 306, 396, 228, 292, '#8a5a34', 4);
-  flagPole(g, 228, 292, 44, alt.has(7) ? '#f2cd8d' : '#ff6b5e');     // difference: tent flag gone
+  line(g, 228, 292, 228, 248, '#4a3a2c', 3);
+  if (!alt.has(7)) tri(g, 228, 248, 258, 256, 228, 264, '#ff6b5e');  // difference: tent flag gone
   // camel with a patterned blanket
   const cx = 392, cy = 384;
   line(g, cx - 34, cy + 8, cx - 38, cy + 52, '#b98a5e', 9); line(g, cx - 12, cy + 10, cx - 10, cy + 52, '#b98a5e', 9);
@@ -181,7 +187,7 @@ function paintDesertOasis(g, alt) {
   rect(g, cx - 34, cy - 52, 56, 34, alt.has(2) ? '#38618c' : '#c75146'); // difference: blanket colour
   for (let i = 0; i < 4; i++) tri(g, cx - 30 + i * 15, cy - 26, cx - 23 + i * 15, cy - 40, cx - 16 + i * 15, cy - 26,
     alt.has(2) ? '#ffd97a' : '#fff3d6');
-  circle(g, cx + 62, cy - 58, 6, '#ffd97a');                          // bell
+  if (!alt.has(9)) circle(g, cx + 62, cy - 58, 6, '#ffd97a');        // difference: camel bell gone
   // oasis pool with lilies
   ellipse(g, 290, 462, 190, 34, '#3fa7c4'); ellipse(g, 290, 456, 170, 26, '#57bcd8');
   for (let i = 0; i < 5; i++) line(g, 150 + i * 62, 458 + (i % 2) * 10, 196 + i * 62, 458 + (i % 2) * 10, 'rgba(255,255,255,0.65)', 3);
@@ -201,7 +207,7 @@ function paintDesertOasis(g, alt) {
     line(g, gx, 492, gx - 7, 472, alt.has(8) && i === 5 ? '#c75146' : '#7a9a4e', 3); // difference: grass tuft colour
     line(g, gx, 492, gx + 2, 468, '#7a9a4e', 3); line(g, gx, 492, gx + 9, 474, '#8fae5e', 3);
   }
-  if (!alt.has(9)) { circle(g, 150, 150, 5, '#8a6a42'); gull(g, 150, 150, 0.7, '#8a6a42'); } // difference: distant bird gone
+  gull(g, 150, 150, 0.7, '#8a6a42');
 }
 
 function paintForestTreehouses(g, alt) {
@@ -210,13 +216,18 @@ function paintForestTreehouses(g, alt) {
   circle(g, 540, 58, 24, '#f7ead0'); circle(g, 530, 52, 20, '#1d4038');
   for (const [x, y, r, c] of [[60, 70, 74, '#26594a'], [190, 44, 84, '#2b6452'], [340, 60, 78, '#26594a'],
     [480, 40, 80, '#2b6452'], [110, 150, 62, '#2f6e58'], [420, 140, 66, '#2f6e58']]) circle(g, x, y, r, c);
-  if (alt.has(6)) circle(g, 262, 96, 27, '#74904a');                 // difference: a canopy patch turns gold
-  rect(g, 66, 120, 26, 330, '#5b4230'); rect(g, 286, 104, 30, 346, '#63482f'); rect(g, 500, 116, 26, 334, '#5b4230');
+  if (alt.has(6)) {                                                  // difference: a canopy patch turns gold
+    circle(g, 248, 104, 24, '#74904a'); circle(g, 278, 92, 20, '#81985a'); circle(g, 262, 118, 18, '#6b8a44');
+  }
+  rect(g, 66, 272, 26, 178, '#5b4230'); rect(g, 286, 252, 30, 198, '#63482f'); rect(g, 500, 274, 26, 176, '#5b4230');
+  line(g, 79, 282, 44, 216, '#5b4230', 9); line(g, 301, 262, 262, 196, '#63482f', 9);
+  line(g, 513, 284, 548, 220, '#5b4230', 9);
   // treehouses
   house(g, 28, 196, 104, 86, '#a9744f', '#6b4630', '#ffd97a', '#31506e', 2, 2, 71);
   house(g, 246, 168, 112, 94, '#b98a5e', '#7a4a30', '#ffd97a', '#31506e', 2, 2, 72);
   house(g, 452, 200, 108, 84, '#a9744f', '#5e6e3c', '#ffd97a', '#31506e', 2, 2, 73);
-  rect(g, 284, 214, 22, 30, alt.has(8) ? '#ff6b5e' : '#2ec4b6');      // difference: curtain colour
+  rect(g, 262, 186, 20, 26, alt.has(8) ? '#ff6b5e' : '#2ec4b6');      // difference: curtain colour
+  line(g, 272, 186, 272, 212, 'rgba(18,35,61,0.6)', 2);
   // bookshelf window on the middle house
   rect(g, 318, 182, 30, 34, '#3a2c22');
   ['#c75146', '#2a9d8f', '#ffd97a', '#7b4b94'].forEach((c, i) =>
@@ -238,10 +249,13 @@ function paintForestTreehouses(g, alt) {
     tri(g, 455, 256, 461, 256, 458, 262, '#ffb347');
     tri(g, 448, 242, 450, 232, 455, 240, '#8a6a8c'); tri(g, 461, 240, 466, 232, 468, 242, '#8a6a8c');
   }
-  lanternString(g, 90, 300, 520, 292, 6, ['#ffb347', '#ffd97a', '#ff9ecb'], alt.has(2) ? 3 : -1, 22);
+  lanternString(g, 90, 300, 520, 292, 6, ['#ffb347', '#ffd97a', '#ff9ecb'], -1, 22);
   // ladder and rope swing
   line(g, 96, 282, 96, 420, '#8a6a42', 4); line(g, 118, 282, 118, 420, '#8a6a42', 4);
-  for (let y = 296; y < 416; y += 20) line(g, 96, y, 118, y, '#a9744f', 4);
+  for (let y = 296; y < 416; y += 20) {
+    if (alt.has(2) && y === 356) continue;                            // difference: a ladder rung is missing
+    line(g, 96, y, 118, y, '#a9744f', 4);
+  }
   line(g, 386, 262, 386, 356, '#8a6a42', 3);
   rect(g, 362, 356, 48, 9, alt.has(9) ? '#2a9d8f' : '#c75146');       // difference: swing seat colour
   // signpost: arrow flips direction
@@ -259,7 +273,7 @@ function paintForestTreehouses(g, alt) {
   };
   mushroom(52, 452, 1.1, alt.has(1) ? '#7b4b94' : '#c75146');         // difference: mushroom cap colour
   mushroom(150, 458, 0.8, '#e4572e'); mushroom(540, 454, 0.95, '#c75146');
-  if (alt.has(7)) mushroom(452, 460, 0.85, '#ff8c42');                // difference: extra mushroom
+  if (alt.has(7)) mushroom(452, 450, 0.85, '#ff8c42');                // difference: extra mushroom
   roundTree(g, 566, 448, 0.62, '#2f6e58', '#ffd97a');
   for (let i = 0; i < 18; i++) {
     const x = 30 + ((i * 97) % 540), y = 320 + ((i * 53) % 110);
@@ -305,7 +319,7 @@ function paintFestivalNight(g, alt) {
   house(g, 24, 268, 92, 96, '#3d4e73', '#8a4b6e', '#ffd97a', '#22345a', 2, 2, 101);
   house(g, 128, 252, 104, 112, '#46587e', '#38618c', '#ffd97a', '#22345a', 3, 2, 102);
   rect(g, 164, 288, 17, 20, alt.has(6) ? '#22345a' : '#ffd97a');      // difference: window goes dark
-  stall(g, 36, 392, alt.has(4) ? '#2a9d8f' : '#c75146', '#fff3d6',
+  stall(g, 24, 352, alt.has(4) ? '#2a9d8f' : '#c75146', '#fff3d6',
     ['#ff8c42', '#ffd23f', '#ff6b9e', '#2ec4b6', '#ffb347', '#ffd97a']); // difference: awning colour
   lanternString(g, 10, 196, 330, 186, 7, ['#ffb347', '#ff6b9e', '#2ec4b6', '#ffd97a'], alt.has(3) ? 3 : -1, 24);
   // banner between two poles: pennant shape changes
@@ -317,13 +331,13 @@ function paintFestivalNight(g, alt) {
     else tri(g, x, 338, x + 13, 338, x + 6.5, 360, ['#ff6b5e', '#ffb347', '#2ec4b6', '#ff9ecb', '#ffd97a'][i]);
   }
   water(g, 448, 52, '#1d3a5f', 'rgba(255,210,140,0.6)', 111);
-  boat(g, 120, 470, 0.62, '#7a4a30', alt.has(2) ? '#ff9ecb' : '#fff3d6', '#ffd97a'); // difference: sail colour
+  boat(g, 208, 476, 0.58, '#7a4a30', alt.has(2) ? '#ff9ecb' : '#fff3d6', '#ffd97a'); // difference: sail colour
   boat(g, 300, 478, 0.55, '#5e6e8c', '#eef6ff', alt.has(5) ? '#2ec4b6' : '#ff6b5e'); // difference: flag colour
   if (!alt.has(7)) ellipse(g, 452, 470, 40, 6, 'rgba(255,217,122,0.75)'); // difference: light reflection gone
   ellipse(g, 168, 486, 34, 5, 'rgba(255,107,158,0.55)');
-  barrel(g, 214, 492, 0.8);
+  barrel(g, 150, 494, 0.75);
   if (alt.has(8)) barrel(g, 252, 486, 0.8, '#9c6a3d', '#c75146');     // difference: extra barrel
-  if (!alt.has(9)) gull(g, 262, 128, 0.85, '#0d1626');                // difference: a bird silhouette is gone
+  if (!alt.has(9)) gull(g, 262, 128, 0.85, '#8fa8cc');                // difference: a bird silhouette is gone
   crate(g, 540, 452, 0.85);
 }
 
@@ -348,7 +362,7 @@ export const SCENES = [
       diff(96, 132, 40, 'The rooftop cat slipped away'),
       diff(118, 452, 38, 'The big jar turned red'),
       diff(489, 282, 40, 'The round sign became a diamond'),
-      diff(542, 466, 38, 'An extra crate appeared'),
+      diff(520, 452, 38, 'An extra jar appeared'),
       diff(186, 215, 34, 'A curtain changed colour'),
       diff(392, 374, 36, 'A bunch of peppers is missing'),
     ],
@@ -363,7 +377,7 @@ export const SCENES = [
       diff(344, 326, 34, 'A chalet window went dark'),
       diff(288, 330, 38, 'The village flag changed colour'),
       diff(258, 452, 46, 'The lake crack turned blue'),
-      diff(420, 64, 36, 'A bird vanished'),
+      diff(92, 392, 40, 'An extra pine sprouted'),
       diff(358, 266, 46, 'Snow slid off the chalet roof'),
     ],
   },
@@ -379,7 +393,7 @@ export const SCENES = [
       diff(222, 450, 38, 'A water lily vanished'),
       diff(242, 258, 38, 'The tent flag is gone'),
       diff(450, 480, 36, 'A grass tuft turned red'),
-      diff(150, 150, 36, 'A distant bird vanished'),
+      diff(454, 326, 36, 'The camel bell is gone'),
     ],
   },
   {
@@ -387,13 +401,13 @@ export const SCENES = [
     diffs: [
       diff(458, 264, 42, 'The owl flew away'),
       diff(52, 428, 40, 'A mushroom cap turned purple'),
-      diff(341, 336, 40, 'One forest lantern went out'),
+      diff(107, 356, 38, 'A ladder rung is missing'),
       diff(333, 198, 34, 'One book on the shelf changed colour'),
       diff(189, 282, 40, 'One bridge plank turned red'),
       diff(80, 252, 36, 'A treehouse door changed colour'),
       diff(262, 96, 44, 'A patch of canopy turned gold'),
-      diff(452, 442, 38, 'An extra mushroom sprouted'),
-      diff(295, 228, 34, 'A curtain changed colour'),
+      diff(452, 428, 38, 'An extra mushroom sprouted'),
+      diff(272, 199, 34, 'A curtain changed colour'),
       diff(386, 360, 40, 'The swing seat changed colour'),
       diff(200, 400, 42, 'The signpost arrow flipped'),
     ],
@@ -403,9 +417,9 @@ export const SCENES = [
     diffs: [
       diff(330, 66, 44, 'A whole firework vanished'),
       diff(411, 172, 42, 'One ferris cabin turned white'),
-      diff(138, 438, 42, 'A sail turned pink'),
+      diff(224, 444, 42, 'A sail turned pink'),
       diff(170, 222, 40, 'One festival lantern went out'),
-      diff(111, 374, 48, 'The stall awning changed colour'),
+      diff(99, 334, 48, 'The stall awning changed colour'),
       diff(310, 432, 36, 'A boat flag changed colour'),
       diff(172, 298, 34, 'A window went dark'),
       diff(452, 468, 44, 'The wheel light reflection vanished'),

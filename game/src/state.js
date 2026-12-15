@@ -9,6 +9,9 @@ export const game = {
   score: 0,
   combo: 0,
   mistakes: 0,
+  sceneMistakes: 0,
+  sceneStartScore: 0,
+  sceneStartFound: 0,
   hintsLeft: 3,
   timeLeft: 0,
   timeTotal: 0,
@@ -33,6 +36,9 @@ export function startCampaign() {
 }
 export function startScene(index) {
   game.sceneIndex = index;
+  game.sceneMistakes = 0;
+  game.sceneStartScore = game.score;
+  game.sceneStartFound = game.totalFound;
   game.found = new Set();
   game.combo = 0;
   game.hintsLeft = 3;
@@ -71,6 +77,7 @@ export function guess(px, py) {
     return 'found';
   }
   game.mistakes++;
+  game.sceneMistakes++;
   game.combo = 0;
   game.timeLeft = Math.max(0, game.timeLeft - RULES.wrongTimePenalty);
   setMessage(`Not a difference. -${RULES.wrongTimePenalty} seconds.`);
@@ -78,7 +85,17 @@ export function guess(px, py) {
   return 'miss';
 }
 
+export function restartScene() {
+  // Replaying a scene never farms score: rewind to the scene-entry snapshot.
+  game.score = game.sceneStartScore;
+  game.totalFound = game.sceneStartFound;
+  startScene(game.sceneIndex);
+}
 export function useHint() {
+  if (game.hintTarget && game.elapsed < game.hintTarget.until) {
+    setMessage('A hint ring is already pulsing. Watch it.');
+    return null;
+  }
   if (game.mode !== 'play' || game.hintsLeft <= 0) {
     if (game.mode === 'play') setMessage('No hints left in this scene.');
     return null;
@@ -89,14 +106,14 @@ export function useHint() {
   game.hintsLeft--;
   game.score = Math.max(0, game.score - RULES.hintScoreCost);
   game.combo = 0;
-  game.hintTarget = { x: pick.x, y: pick.y, until: game.elapsed + 2.6 };
+  game.hintTarget = { x: pick.x, y: pick.y, until: game.elapsed + 4.5 };
   setMessage(`Hint: watch the pulsing ring. -${RULES.hintScoreCost} points.`);
   return pick;
 }
 
 function starsFor() {
   const frac = game.timeLeft / game.timeTotal;
-  if (game.mistakes === 0 && frac > 0.35) return 3;
+  if (game.sceneMistakes === 0 && frac > 0.35) return 3;
   if (frac > 0.15) return 2;
   return 1;
 }

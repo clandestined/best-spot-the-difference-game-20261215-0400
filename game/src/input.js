@@ -1,9 +1,9 @@
 // Mouse and keyboard: click either twin, arrow-key crosshair mirrored on both panels,
 // H hint, M lens, P pause, R restart, Enter to advance.
 import { PANEL, panelX, clamp } from './config.js';
-import { game, guess, useHint, startCampaign, startScene, scene } from './state.js';
+import { game, guess, useHint, startCampaign, startScene, restartScene } from './state.js';
 import { BUTTONS } from './render.js';
-import { burst, ripple, celebrate } from './particles.js';
+import { burst, ripple, celebrate, floatText } from './particles.js';
 import { playFind, playMiss, playHint, playWin, toggleMute } from './audio.js';
 
 const statusEl = () => document.getElementById('status');
@@ -12,7 +12,7 @@ function announce() { const el = statusEl(); if (el) el.textContent = game.messa
 export function advance() {
   if (game.mode === 'title' || game.mode === 'campaignDone') startCampaign();
   else if (game.mode === 'sceneDone') startScene(game.sceneIndex + 1);
-  else if (game.mode === 'timeUp') startScene(game.sceneIndex);
+  else if (game.mode === 'timeUp') restartScene();
   announce();
 }
 
@@ -20,12 +20,15 @@ function applyGuess(px, py, stageX, stageY) {
   const result = guess(px, py);
   if (result === 'found') {
     playFind(game.combo);
-    for (const side of [0, 1]) burst(panelX(side) + px, PANEL.y + py);
+    const gained = 300 + (game.combo - 1) * 50;
+    for (const side of [0, 1]) {
+      burst(panelX(side) + px, PANEL.y + py);
+      floatText(panelX(side) + px, PANEL.y + py - 34, `+${gained}`, '#ffc857');
+    }
     if (game.mode === 'sceneDone' || game.mode === 'campaignDone') { playWin(); celebrate(); }
-  } else if (result === 'miss' && game.mode === 'play') {
-    playMiss(); ripple(stageX, stageY);
   } else if (result === 'miss') {
     playMiss(); ripple(stageX, stageY);
+    floatText(stageX, stageY - 30, '-5s', '#ff6b5e');
   }
   announce();
   return result;
@@ -37,7 +40,7 @@ function pressButton(id) {
   else if (id === 'pause') {
     if (game.mode === 'play') game.mode = 'paused';
     else if (game.mode === 'paused') game.mode = 'play';
-  } else if (id === 'restart') { if (game.mode !== 'title') startScene(game.sceneIndex); }
+  } else if (id === 'restart') { if (game.mode !== 'title') restartScene(); }
   else if (id === 'sound') toggleMute();
   else if (id === 'next') advance();
   announce();
@@ -93,6 +96,5 @@ export function attachInput(canvas, toStage) {
       // scene jump for replaying a favourite twin (score keeps running)
       startScene(Number(key) - 1); announce();
     }
-    void scene;
   });
 }
