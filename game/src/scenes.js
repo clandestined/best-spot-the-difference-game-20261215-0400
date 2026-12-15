@@ -25,15 +25,15 @@ function paintHarborDawn(g, alt) {
   tri(g, 72, 124, 93, 100, 114, 124, '#e4572e');
   circle(g, 93, 138, 8, '#fff3b0');
   rect(g, 86, 330, 15, 34, '#5b3a2e');
-  rect(g, 0, 346, 596, 20, '#8a7a68'); rect(g, 0, 346, 596, 6, '#a89478');
-  for (let x = 24; x < 596; x += 72) rect(g, x, 362, 10, 22, '#6b5a48');
   house(g, 148, 276, 86, 88, '#f4e3bb', '#c75146', '#ffd97a', '#31506e', 2, 2, 11);
   house(g, 246, 258, 98, 106, '#f9ead2', '#2a7f8f', '#ffd97a', '#31506e', 3, 2, 12);
   house(g, 356, 280, 82, 84, '#f6d8b8', '#8a4b6e', '#ffd97a', '#31506e', 2, 2, 13);
   house(g, 448, 266, 94, 98, '#eef0d8', '#38618c', '#ffd97a', '#31506e', 2, 2, 14);
-  rect(g, 278, 292, 17, 20, alt.has(3) ? '#31506e' : '#ffd97a');  // difference: window goes dark
+  rect(g, 291, 272, 15, 18, alt.has(3) ? '#31506e' : '#ffd97a');  // difference: window goes dark
   lanternString(g, 126, 216, 566, 206, 7, ['#ffb347', '#ff6b5e', '#2ec4b6', '#ffd97a'], alt.has(6) ? 2 : -1);
   water(g, 364, 136, '#2a7f9e', 'rgba(255,220,160,0.55)', 21);
+  rect(g, 0, 360, 596, 14, '#8a7a68'); rect(g, 0, 360, 596, 5, '#a89478');
+  for (let x = 24; x < 596; x += 72) rect(g, x, 374, 10, 20, '#6b5a48');
   ellipse(g, 502, 392, 46, 7, 'rgba(255,205,110,0.65)');
   boat(g, 182, 424, 0.85, '#7a4a30', '#fff3d6', '#2ec4b6');
   boat(g, 330, 406, 1.05, '#8a4b32', alt.has(1) ? '#ff8c69' : '#fff3d6', '#ffd97a'); // difference: sail colour
@@ -68,14 +68,14 @@ function paintNightMarket(g, alt) {
       rect(g, bx + 14 + c * 34, by + 22 + r * 42, 14, 18, i % 3 ? '#ffd97a' : '#3d5a80');
     }
   }
-  rect(g, 176, 202, 20, 26, alt.has(6) ? '#ff6b5e' : '#2ec4b6');   // difference: curtain colour
-  line(g, 186, 202, 186, 228, 'rgba(18,35,61,0.6)', 2);
+  rect(g, 198, 198, 14, 18, alt.has(6) ? '#ff6b5e' : '#2ec4b6');   // difference: curtain colour
+  line(g, 205, 198, 205, 216, 'rgba(18,35,61,0.6)', 2);
   // rooftop cat silhouette
   if (!alt.has(2)) {
-    ellipse(g, 96, 140, 20, 11, '#050a16'); circle(g, 114, 132, 9, '#050a16'); circle(g, 111, 131, 1.8, '#ffd97a'); circle(g, 117, 131, 1.8, '#ffd97a');
-    tri(g, 108, 126, 110, 116, 115, 124, '#050a16'); tri(g, 116, 124, 121, 116, 122, 126, '#050a16');
+    ellipse(g, 52, 140, 20, 11, '#050a16'); circle(g, 70, 132, 9, '#050a16'); circle(g, 67, 131, 1.8, '#ffd97a'); circle(g, 73, 131, 1.8, '#ffd97a');
+    tri(g, 64, 126, 66, 116, 71, 124, '#050a16'); tri(g, 72, 124, 77, 116, 78, 126, '#050a16');
     g.strokeStyle = '#050a16'; g.lineWidth = 5; g.beginPath();
-    g.moveTo(78, 138); g.quadraticCurveTo(58, 128, 62, 108); g.stroke();
+    g.moveTo(34, 138); g.quadraticCurveTo(16, 128, 20, 108); g.stroke();
   }
   lanternString(g, 8, 96, 588, 84, 9, ['#ffb347', '#ff6b5e', '#ffd97a', '#2ec4b6'], alt.has(1) ? 4 : -1, 30);
   lanternString(g, 30, 252, 566, 244, 7, ['#ff8c69', '#ffd97a', '#ff6b5e'], -1, 20);
@@ -116,7 +116,7 @@ function paintAlpineVillage(g, alt) {
   house(g, 150, 300, 104, 92, '#a9744f', '#6b4630', '#ffd97a', '#31506e', 2, 2, 41);
   house(g, 300, 286, 116, 106, '#b98a5e', '#7a4a30', '#ffd97a', '#31506e', 3, 2, 42);
   if (!alt.has(8)) tri(g, 300, 288, 358, 244, 416, 288, '#ffffff'); // difference: roof snow gone
-  rect(g, 336, 316, 17, 20, alt.has(4) ? '#31506e' : '#ffd97a');     // difference: window goes dark
+  rect(g, 354, 300, 15, 18, alt.has(4) ? '#31506e' : '#ffd97a');     // difference: window goes dark
   rect(g, 382, 252, 16, 34, '#8a8a92');
   if (!alt.has(2)) { cloud(g, 392, 232, 0.5, 'rgba(255,255,255,0.95)'); cloud(g, 406, 210, 0.38, 'rgba(255,255,255,0.85)'); }
   flagPole(g, 272, 392, 74, alt.has(5) ? '#2ec4b6' : '#ff6b5e');     // difference: flag colour
@@ -126,6 +126,7 @@ function paintAlpineVillage(g, alt) {
   g.moveTo(180, 452); g.lineTo(232, 444); g.lineTo(268, 458); g.lineTo(330, 448); g.stroke();
   g.beginPath(); g.moveTo(268, 458); g.lineTo(292, 472); g.stroke();
   // snowman with a scarf
+  ellipse(g, 478, 482, 34, 7, 'rgba(120,160,190,0.35)');
   circle(g, 478, 452, 30, '#ffffff'); circle(g, 478, 406, 21, '#ffffff'); circle(g, 478, 372, 15, '#ffffff');
   rect(g, 462, 384, 32, 9, alt.has(0) ? '#2a9d8f' : '#e4572e');      // difference: scarf colour
   rect(g, 484, 392, 9, 24, alt.has(0) ? '#2a9d8f' : '#e4572e');
@@ -139,7 +140,7 @@ function paintAlpineVillage(g, alt) {
   g.strokeStyle = '#6b4630'; g.lineWidth = 5; g.beginPath();
   g.moveTo(88, 472); g.lineTo(192, 472); g.quadraticCurveTo(208, 472, 206, 456); g.stroke();
   crate(g, 228, 420, 0.8); barrel(g, 428, 478, 0.85);
-  if (alt.has(7)) pine(g, 92, 438, 0.62, '#256f4e', '#ffffff');      // difference: an extra pine sprouted
+  if (alt.has(7)) pine(g, 24, 452, 0.55, '#256f4e', '#ffffff');      // difference: an extra pine sprouted
 }
 
 function palm(g, x, y, s, fronds = 7, skipFrond = -1) {
@@ -226,8 +227,8 @@ function paintForestTreehouses(g, alt) {
   house(g, 28, 196, 104, 86, '#a9744f', '#6b4630', '#ffd97a', '#31506e', 2, 2, 71);
   house(g, 246, 168, 112, 94, '#b98a5e', '#7a4a30', '#ffd97a', '#31506e', 2, 2, 72);
   house(g, 452, 200, 108, 84, '#a9744f', '#5e6e3c', '#ffd97a', '#31506e', 2, 2, 73);
-  rect(g, 262, 186, 20, 26, alt.has(8) ? '#ff6b5e' : '#2ec4b6');      // difference: curtain colour
-  line(g, 272, 186, 272, 212, 'rgba(18,35,61,0.6)', 2);
+  rect(g, 254, 180, 19, 22, alt.has(8) ? '#ff6b5e' : '#2ec4b6');      // difference: curtain colour
+  line(g, 263, 180, 263, 202, 'rgba(18,35,61,0.6)', 2);
   // bookshelf window on the middle house
   rect(g, 318, 182, 30, 34, '#3a2c22');
   ['#c75146', '#2a9d8f', '#ffd97a', '#7b4b94'].forEach((c, i) =>
@@ -318,7 +319,8 @@ function paintFestivalNight(g, alt) {
   // town and stalls on the left
   house(g, 24, 268, 92, 96, '#3d4e73', '#8a4b6e', '#ffd97a', '#22345a', 2, 2, 101);
   house(g, 128, 252, 104, 112, '#46587e', '#38618c', '#ffd97a', '#22345a', 3, 2, 102);
-  rect(g, 164, 288, 17, 20, alt.has(6) ? '#22345a' : '#ffd97a');      // difference: window goes dark
+  rect(g, 176, 266, 15, 18, alt.has(6) ? '#22345a' : '#ffd97a');      // difference: window goes dark
+  rect(g, 0, 364, 400, 84, '#24365e'); rect(g, 0, 364, 400, 6, '#31497a');
   stall(g, 24, 352, alt.has(4) ? '#2a9d8f' : '#c75146', '#fff3d6',
     ['#ff8c42', '#ffd23f', '#ff6b9e', '#2ec4b6', '#ffb347', '#ffd97a']); // difference: awning colour
   lanternString(g, 10, 196, 330, 186, 7, ['#ffb347', '#ff6b9e', '#2ec4b6', '#ffd97a'], alt.has(3) ? 3 : -1, 24);
@@ -336,7 +338,7 @@ function paintFestivalNight(g, alt) {
   if (!alt.has(7)) ellipse(g, 452, 470, 40, 6, 'rgba(255,217,122,0.75)'); // difference: light reflection gone
   ellipse(g, 168, 486, 34, 5, 'rgba(255,107,158,0.55)');
   barrel(g, 150, 494, 0.75);
-  if (alt.has(8)) barrel(g, 252, 486, 0.8, '#9c6a3d', '#c75146');     // difference: extra barrel
+  if (alt.has(8)) barrel(g, 360, 444, 0.8, '#9c6a3d', '#c75146');     // difference: extra barrel
   if (!alt.has(9)) gull(g, 262, 128, 0.85, '#8fa8cc');                // difference: a bird silhouette is gone
   crate(g, 540, 452, 0.85);
 }
@@ -348,7 +350,7 @@ export const SCENES = [
       diff(93, 211, 40, 'The lighthouse band changed colour'),
       diff(352, 362, 44, 'The middle sail turned coral'),
       diff(470, 92, 36, 'A gull vanished from the sky'),
-      diff(286, 302, 34, 'A lit window went dark'),
+      diff(298, 281, 34, 'A lit window went dark'),
       diff(512, 462, 38, 'An extra barrel appeared on the dock'),
       diff(490, 362, 36, 'The boat flag changed colour'),
       diff(283, 242, 38, 'One harbour lantern went out'),
@@ -359,11 +361,11 @@ export const SCENES = [
     diffs: [
       diff(299, 310, 48, 'The middle awning changed colours'),
       diff(298, 126, 40, 'One lantern on the top string went out'),
-      diff(96, 132, 40, 'The rooftop cat slipped away'),
+      diff(58, 132, 40, 'The rooftop cat slipped away'),
       diff(118, 452, 38, 'The big jar turned red'),
       diff(489, 282, 40, 'The round sign became a diamond'),
       diff(520, 452, 38, 'An extra jar appeared'),
-      diff(186, 215, 34, 'A curtain changed colour'),
+      diff(205, 207, 34, 'A curtain changed colour'),
       diff(392, 374, 36, 'A bunch of peppers is missing'),
     ],
   },
@@ -374,10 +376,10 @@ export const SCENES = [
       diff(138, 454, 44, 'The sled changed colour'),
       diff(398, 220, 40, 'The chimney smoke stopped'),
       diff(44, 322, 42, 'A pine lost its snow cap'),
-      diff(344, 326, 34, 'A chalet window went dark'),
+      diff(361, 309, 34, 'A chalet window went dark'),
       diff(288, 330, 38, 'The village flag changed colour'),
       diff(258, 452, 46, 'The lake crack turned blue'),
-      diff(92, 392, 40, 'An extra pine sprouted'),
+      diff(24, 414, 38, 'An extra pine sprouted'),
       diff(358, 266, 46, 'Snow slid off the chalet roof'),
     ],
   },
@@ -407,7 +409,7 @@ export const SCENES = [
       diff(80, 252, 36, 'A treehouse door changed colour'),
       diff(262, 96, 44, 'A patch of canopy turned gold'),
       diff(452, 428, 38, 'An extra mushroom sprouted'),
-      diff(272, 199, 34, 'A curtain changed colour'),
+      diff(263, 191, 34, 'A curtain changed colour'),
       diff(386, 360, 40, 'The swing seat changed colour'),
       diff(200, 400, 42, 'The signpost arrow flipped'),
     ],
@@ -421,9 +423,9 @@ export const SCENES = [
       diff(170, 222, 40, 'One festival lantern went out'),
       diff(99, 334, 48, 'The stall awning changed colour'),
       diff(310, 432, 36, 'A boat flag changed colour'),
-      diff(172, 298, 34, 'A window went dark'),
+      diff(183, 275, 34, 'A window went dark'),
       diff(452, 468, 44, 'The wheel light reflection vanished'),
-      diff(252, 466, 38, 'An extra barrel appeared'),
+      diff(360, 426, 38, 'An extra barrel appeared'),
       diff(262, 128, 36, 'A bird silhouette vanished'),
       diff(452, 262, 40, 'The ferris hub changed colour'),
       diff(296, 348, 38, 'One pennant changed shape'),

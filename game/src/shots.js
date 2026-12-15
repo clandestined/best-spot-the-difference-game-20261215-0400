@@ -13,15 +13,15 @@ const POSES = {
     message: 'Found: The middle sail turned coral. +450 · combo x4', burstOn: 1, popup: '+450',
   },
   alpine: {
-    scene: 2, found: [0, 1, 5, 8], score: 1500, combo: 4, mistakes: 0, timeLeft: 132, hintsLeft: 3,
-    message: 'Found: The snowman swapped his scarf. +450 · combo x4', lensAt: { x: 478, y: 394 },
+    scene: 2, found: [0, 1, 5, 8], score: 9200, combo: 4, mistakes: 0, timeLeft: 132, hintsLeft: 3,
+    message: 'Found: The snowman swapped his scarf. +450 · combo x4', lensAt: { x: 361, y: 309 },
   },
   market: {
-    scene: 1, found: [0, 2, 3, 6], score: 1150, combo: 2, mistakes: 1, timeLeft: 18, hintsLeft: 2,
-    message: 'Hint: watch the pulsing ring. -150 points.', hintOn: 4, missAt: { x: 300, y: 180 },
+    scene: 1, found: [0, 2, 3, 6], score: 4800, combo: 0, mistakes: 1, timeLeft: 18, hintsLeft: 2,
+    message: 'Hint: watch the pulsing ring. -150 points.', hintOn: 4, missAt: { x: 205, y: 135 },
   },
   finale: {
-    scene: 5, found: [0, 1, 4, 7, 10, 11], score: 2550, combo: 6, mistakes: 0, timeLeft: 24, hintsLeft: 3,
+    scene: 5, found: [0, 1, 4, 7, 10, 11], score: 26850, combo: 6, mistakes: 0, timeLeft: 24, hintsLeft: 3,
     message: 'Found: The ferris hub changed colour. +550 · combo x6', burstOn: 10, popup: '+550',
   },
 };

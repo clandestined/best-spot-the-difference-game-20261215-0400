@@ -1,6 +1,6 @@
 // Mouse and keyboard: click either twin, arrow-key crosshair mirrored on both panels,
 // H hint, M lens, P pause, R restart, Enter to advance.
-import { PANEL, panelX, clamp } from './config.js';
+import { PANEL, panelX, clamp, RULES } from './config.js';
 import { game, guess, useHint, startCampaign, startScene, restartScene } from './state.js';
 import { BUTTONS } from './render.js';
 import { burst, ripple, celebrate, floatText } from './particles.js';
@@ -20,7 +20,7 @@ function applyGuess(px, py, stageX, stageY) {
   const result = guess(px, py);
   if (result === 'found') {
     playFind(game.combo);
-    const gained = 300 + (game.combo - 1) * 50;
+    const gained = RULES.findScore + (game.combo - 1) * RULES.comboStep;
     for (const side of [0, 1]) {
       burst(panelX(side) + px, PANEL.y + py);
       floatText(panelX(side) + px, PANEL.y + py - 34, `+${gained}`, '#ffc857');
@@ -28,7 +28,7 @@ function applyGuess(px, py, stageX, stageY) {
     if (game.mode === 'sceneDone' || game.mode === 'campaignDone') { playWin(); celebrate(); }
   } else if (result === 'miss') {
     playMiss(); ripple(stageX, stageY);
-    floatText(stageX, stageY - 30, '-5s', '#ff6b5e');
+    floatText(stageX, stageY - 30, `-${RULES.wrongTimePenalty}s`, '#ff6b5e');
   }
   announce();
   return result;
@@ -93,7 +93,9 @@ export function attachInput(canvas, toStage) {
     else if (key === 'p' || key === 'escape') pressButton('pause');
     else if (key === 'r') pressButton('restart');
     else if (key >= '1' && key <= '6' && game.mode !== 'title') {
-      // scene jump for replaying a favourite twin (score keeps running)
+      // scene jump for replaying a favourite twin: rewind first, never farm score
+      game.score = game.sceneStartScore;
+      game.totalFound = game.sceneStartFound;
       startScene(Number(key) - 1); announce();
     }
   });

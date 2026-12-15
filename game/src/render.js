@@ -126,8 +126,10 @@ function drawLens(g) {
   scene().paint(g, alt);
   game.found.forEach((i) => {
     const d = scene().diffs[i];
-    g.strokeStyle = COLORS.gold; g.lineWidth = 3.4;
-    g.beginPath(); g.arc(d.x, d.y, Math.max(20, d.r * 0.74), 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(18,35,61,0.85)'; g.lineWidth = 3;
+    g.beginPath(); g.arc(d.x, d.y, Math.max(18, Math.min(30, d.r * 0.68)), 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = COLORS.gold; g.lineWidth = 2.4;
+    g.beginPath(); g.arc(d.x, d.y, Math.max(18, Math.min(30, d.r * 0.68)), 0, Math.PI * 2); g.stroke();
   });
   g.restore();
   g.strokeStyle = COLORS.gold; g.lineWidth = 5;
